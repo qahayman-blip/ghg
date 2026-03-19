@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تمكين | منصة التعلم الذكي المتكاملة</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0c12;
+            --bg-card: #1d2a3c;
+            --primary: #e68a5e;
+            --accent: #c44536;
+            --text-main: #e9f1fa;
+            --text-muted: #8faad9;
+            --gold: #ffd700;
+            --success: #25d366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.7;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* رأس المنصة */
+        .main-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            font-size: 3.5rem;
+            color: var(--primary);
+            filter: drop-shadow(0 0 10px var(--primary));
+        }
+
+        .logo-text h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #faccb3, #ff8a5c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .prize-badge {
+            background: linear-gradient(145deg, var(--accent), #b23b2e);
+            padding: 15px 30px;
+            border-radius: 60px;
+            color: white;
+            font-weight: 700;
+            font-size: 1.4rem;
+            box-shadow: 0 0 20px var(--accent);
+            border: 1px solid #ffb88c;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(196, 69, 54, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(196, 69, 54, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(196, 69, 54, 0); }
+        }
+
+        /* تبويبات الصفحات */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+            background: #141d2b;
+            padding: 15px;
+            border-radius: 70px;
+            border: 1px solid #3a4a62;
+            box-shadow: 0 10px 25px black;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            font-weight: 700;
+            padding: 16px 25px;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid transparent;
+        }
+
+        .tab-btn:hover {
+            background: #233247;
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(145deg, var(--accent), #e06e4f);
+            color: #0b0e1a;
+            box-shadow: 0 5px 15px var(--accent);
+            border-color: #ffd6b3;
+        }
+
+        /* منطقة المحتوى */
+        .page-container {
+            background: #10161f;
+            border-radius: 60px;
+            padding: 40px;
+            border: 1px solid #38485f;
+            box-shadow: inset 0 2px 10px #00000088, 0 25px 35px -10px black;
+            margin-bottom: 40px;
+            min-height: 600px;
+        }
+
+        .page {
+            display: none;
+            animation: slideFade 0.4s ease;
+        }
+
+        .page.active-page {
+            display: block;
+        }
+
+        @keyframes slideFade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 40px;
+            border-right: 8px solid var(--primary);
+            padding-right: 30px;
+        }
+
+        .page-header i {
+            font-size: 3.8rem;
+            color: var(--primary);
+        }
+
+        /* شبكة البطاقات */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 40px;
+            padding: 30px;
+            border: 1px solid #506277;
+            box-shadow: 0 15px 25px -8px black;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px -5px rgba(230, 138, 94, 0.2);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            background: #2f3f56;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 20px;
+        }
+
+        .card h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #fce5cd;
+            margin-bottom: 10px;
+        }
+
+        .card .tag {
+            background: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            width: fit-content;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #b0c4de;
+            font-size: 1rem;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .btn-card {
+            flex: 1;
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 10px;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 1rem;
+        }
+
+        .btn-card:hover {
+            background: var(--primary);
+            color: #0a0e16;
+        }
+
+        .btn-card.secondary {
+            border-color: #506277;
+            color: #8faad9;
+            flex: 0 0 auto;
+            width: 50px;
+        }
+
+        .btn-card.secondary:hover {
+            border-color: var(--text-main);
+            color: var(--text-main);
+            background: #233247;
+        }
+
+        /* تصميم ورش العمل */
+        .workshop-card {
+            background: #1d2e40;
+            border-radius: 50px;
+            padding: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 25px;
+            border: 1px solid var(--primary);
+            margin-bottom: 25px;
+        }
+
+        .workshop-icon {
+            background: var(--accent);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: #0f0f1c;
+            flex-shrink: 0;
+        }
+
+        .workshop-content {
+            flex: 1;
+        }
+        
+        .workshop-meta {
+            display: flex;
+            gap: 20px;
+            margin: 10px 0;
+            color: #aac2e0;
+            font-size: 0.9rem;
+            flex-wrap: wrap;
+        }
+
+        /* --- النوافذ المنبثقة (Modals) --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-box {
+            background: linear-gradient(145deg, #16212e, #10161f);
+            width: 90%;
+            max-width: 600px;
+            border-radius: 40px;
+            border: 2px solid var(--accent);
+            padding: 0;
+            position: relative;
+            transform: scale(0.8);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(196, 69, 54, 0.3);
+        }
+
+        .modal-overlay.active .modal-box {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            background: rgba(196, 69, 54, 0.1);
+            padding: 25px 35px;
+            border-bottom: 1px solid #38485f;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: #8faad9;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .close-modal:hover {
+            color: var(--accent);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 35px;
+        }
+
+        .modal-info-text {
+            color: #d0def0;
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .modal-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .modal-features li {
+            margin-bottom: 12px;
+            color: #b7cde0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-features li i {
+            color: var(--success);
+        }
+
+        /* النموذج داخل المودال */
+        .modal-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-group i {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+        }
+
+        .modal-input {
+            width: 100%;
+            background: #0b0e16;
+            border: 2px solid #38485f;
+            padding: 15px 50px 15px 20px;
+            border-radius: 30px;
+            color: white;
+            font-size: 1.1rem;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .modal-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .btn-submit {
+            background: var(--success);
+            border: none;
+            color: #0a1929;
+            font-weight: 800;
+            font-size: 1.2rem;
+            padding: 15px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-submit:hover {
+            background: #20b859;
+            transform: scale(1.02);
+        }
+
+        /* إشعار (Toast) */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: white;
+            color: #333;
+            padding: 15px 30px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            font-weight: 700;
+            z-index: 2000;
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+        
+        .toast i { color: var(--success); }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            color: #5d7495;
+            padding-top: 30px;
+            border-top: 1px solid #27384d;
+        }
+
+        /* تجاوب للموبايل */
+        @media (max-width: 768px) {
+            .logo-text h1 { font-size: 2rem; }
+            .tabs { border-radius: 20px; }
+            .tab-btn { font-size: 1rem; padding: 10px 15px; }
+            .page-container { padding: 20px; border-radius: 30px; }
+            .modal-box { width: 95%; }
+            .workshop-card { text-align: center; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- رأس المنصة -->
+        <div class="main-header">
+            <div class="logo-area">
+                <div class="logo-icon"><i class="fas fa-crown"></i></div>
+                <div class="logo-text">
+                    <h1>تمكين <span style="font-size: 1.5rem; color:white; -webkit-text-fill-color: white;">للتعلم الذكي</span></h1>
+                    <p style="color: #8faad9; font-size: 1.1rem;">منصة الجوائز والأنشطة التفاعلية</p>
+                </div>
+            </div>
+            <div class="prize-badge">
+                <i class="fas fa-trophy"></i> جائزة التميز اللغوي
+            </div>
+        </div>
+
+        <!-- التبويبات -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showPage(0)"><i class="fas fa-pen-fancy"></i> التعبير</button>
+            <button class="tab-btn" onclick="showPage(1)"><i class="fas fa-microphone-alt"></i> النطق</button>
+            <button class="tab-btn" onclick="showPage(2)"><i class="fas fa-puzzle-piece"></i> تمارين</button>
+            <button class="tab-btn" onclick="showPage(3)"><i class="fas fa-users-gear"></i> ورش</button>
+            <button class="tab-btn" onclick="showPage(4)"><i class="fas fa-robot"></i> أنشطة ذكية</button>
+        </div>
+
+        <!-- المحتوى الرئيسي -->
+        <div class="page-container">
+            
+            <!-- الصفحة 1 -->
+            <div id="page0" class="page active-page">
+                <div class="page-header">
+                    <i class="fas fa-pen-fancy"></i>
+                    <div>
+                        <h2>مهارات التعبير الكتابي</h2>
+                        <p>طور أسلوبك مع التصحيح الآلي الفوري</p>
+                    </div>
+                </div>
+                <div class="cards-grid">
+                    <!-- البطاقة 1 -->
+                    <div class="card" data-title="كتابة القصة القصيرة" data-id="story_01" data-tag="مستوى مبتكر">
+                        <div class="card-icon"><i class="fas fa-feather-alt"></i></div>
+                        <h3>اكتب قصة قصيرة</h3>
+                        <div class="tag">مستوى مبتكر</div>
+                        <p>تحدي إبداعي باستخدام مفردات محددة لتكوين قصة متماسكة.</p>
+                        <div class="card-actions">
+                            <button class="btn-card secondary" onclick="openInfoModal(this.parentElement.parentElement)"><i class="fas fa-info"></i></button>
+                            <button class="btn-card" onclick="openRegisterModal(this.parentElement.parentElement)"><i class="fas fa-play"></i> مشاركة</button>
+                        </div>
+                    </div>
+                    <!-- البطاقة 2 -->
+                    <div class="card" data-title="ملء الفراغات الذكي" data-id="fill_01" data-tag="قواعد + مفردات">
+                        <div class="card-icon"><i class="fas fa-file-signature"></i></div>
+                        <h3>ملء الفراغات</h3>
+                        <div class="tag">قواعد + مفردات</div>
+                        <p>تمارين تفاعلية على النصوص الأدبية مع خيارات ذكية.</p>
+                        <div class="card-actions">
+                            <button class="btn-card secondary" onclick="openInfoModal(this.parentElement.parentElement)"><i class="fas fa-info"></i></button>
+                            <button class="btn-card" onclick="openRegisterModal(this.parentElement.parentElement)"><i class="fas fa-play"></i> مشاركة</button>
+                        </div>
+                    </div>
+                    <!-- البطاقة 3 -->
+                    <div class="card" data-title="كتابة الرسائل الرسمية" data-id="formal_01" data-tag="تعبير وظيفي">
+                        <div class="card-icon"><i class="fas fa-envelope-open-text"></i></div>
+                        <h3>رسالة رسمية</h3>
+                        <div class="tag">تعبير وظيفي</div>
+                        <p>تعلم هيكلية الخطابات الرسمية والتقارير الإدارية.</p>
+                        <div class="card-actions">
+                            <button class="btn-card secondary" onclick="openInfoModal(this.parentElement.parentElement)"><i class="fas fa-info"></i></button>
+                            <button class="btn-card" onclick="openRegisterModal(this.parentElement.parentElement)"><i class="fas fa-play"></i> مشاركة</button>
+                        </div>
+                    </div>
+                    <!-- البطاقة 4 -->
+                    <div class="card" data-title="تلخيص النصوص" data-id="sum_01" data-tag="مهارات قرائية">
+                        <div class="card-icon"><i class="fas fa-highlighter"></i></div>
+                        <h3>تلخيص النص</h3>
+                        <div class="tag">مهارات قرائية</div>
+                        <p>اختبر قدرتك على استخلاص المعاني الأساسية من المقالات.</p>
+                        <div class="card-actions">
+                            <button class="btn-card secondary" onclick="openInfoModal(this.parentElement.parentElement)"><i class="fas fa-info"></i></button>
+                            <button class="btn-card" onclick="openRegisterModal(this.parentElement.parentElement)"><i class="fas fa-play"></i> مشاركة</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الصفحة 2 -->
+            <div id="page1" class="page">
+                <div class="page-header">
+                    <i class="fas fa-microphone-alt"></i>
+                    <div>
+                        <h2>تدريب النطق والاستماع</h2>
+                        <p>تحليل صوتي دقيق لتصحيح المخارج</p>
+                    </div>
+                </div>
+                <div class="cards-grid">
+                    <div class="card" data-title="كرر الجملة" data-id="speech_01" data-tag="استماع ونطق">
+                        <div class="card-icon"><i class="fas fa-ear-listen"></i></div>
+                        <h3>كرر الجملة</h3>
+                        <div class="tag">استماع ونطق</div>
+                        <p>استمع وكرر للحصول على تقييم فوري لدقة نطقك.</p>
+                        <div class="card-actions">
+                            <button class="btn-card secondary" onclick="openInfoModal(this.parentElement.parentElement)"><i class="fas fa-info"></i></button>
+                            <button class="btn-card" onclick="openRegisterModal(this.parentElement.parentElement)"><i class="fas fa-microphone"></i> تسجيل</button>
+                        </div>
+                    </div>
+                    <div class="card" data-title="المحادثة التفاعلية" data-id="chat_01" data-tag="محاكاة ذكية">
+                        <div class="card-icon"><i class="fas fa-phone-volume"></i></div>
+                        <h3>محادثة تفاعلية</h3>
+                        <div class="tag">محاكاة ذكية</div>
+                        <p>حوار مع الذكاء الاصطناعي في مواقف يومية متنوعة.</p>
+                        <div class="card-actions">
+                            <button class="btn-card secondary" onclick="openInfoModal(this.parentElement.parentElement)"><i class="fas fa-info"></i></button>
+                            <button class="btn-card" onclick="openRegisterModal(this.parentElement.parentElement)"><i class="fas fa-comment-dots"></i> بدء</button>
+                        </div>
+                    </div>
+                    <div class="card" data-title="تحليل النبر" data-id="tone_01" data-tag="متقدم">
+                        <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                        <h3>تحليل النبر</h3>
+                        <div class="tag">متقدم</div>
+                        <p>تحليل مخارج الحروف والقراءة الشعرية بدقة عالية.</p>
+                        <div class="card-actions">
+                            <button class="btn-card secondary" onclick="openInfoModal(this.parentElement.parentElement)"><i class="fas fa-info"></i></button>
+                            <button class="btn-card" onclick="openRegisterModal(this.parentElement.parentElement)"><i class="fas fa-chart-simple"></i> تحليل</button>
+                        </div>
+                    </div>
+                    <div class="card" data-title="تصحيح التلاوة" data-id="quran_01" data-tag="تجويد">
+                        <div class="card-icon"><i class="fas fa-book-quran"></i></div>
+                        <h3>تصحيح التلاوة</h3>
+                        <div class="tag">تجويد</div>
+                        <p>مراجعة آيات القرآن الكريم وتصحيح أحكام التجويد.</p>
+                        <div class="card-actions">
+                            <button class="btn-card secondary" onclick="openInfoModal(this.parentElement.parentElement)"><i class="fas fa-info"></i></button>
+                            <button class="btn-card" onclick="openRegisterModal(this.parentElement.parentElement)"><i class="fas fa-play"></i> تلاوة</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الصفحة 3 -->
+            <div id="page2" class="page">
+                <div class="page-header">
+                    <i class="fas fa-puzzle-piece"></i>
+                    <div>
+                        <h2>ألعاب وتمارين تفاعلية</h2>
+                        <p>تعلم اللغة عن طريق اللعب والمسابقات</p>
+                    </div>
+                </div>
+                <div class="cards-grid">
+                    <div class="card" data-title="تصريف الأفعال" data-id="verb_01" data-tag="صرف">
+                        <div class="card-icon"><i class="fas fa-arrows-spin"></i></div>
+                        <h3>تصريف الأفعال</h3>
+                        <div class="tag">صرف</div>
+                        <p>أكمل جدول تصريف الأفعال مع الضمائر المختلفة.</p>
+                        <div class="card-actions">
+                            <button class="btn-card secondary" onclick="openInfoModal(this.parentElement.parentElement)"><i class="fas fa-info"></i></button>
+                            <button class="btn-card" onclick="openRegisterModal(this.parentElement.parentElement)"><i class="fas fa-play"></i> لعب</button>
+                        </div>
+                    </div>
+                    <div class="card" data-title="المرادفات والأضداد" data-id="syn_01" data-tag="مفردات">
+                        <div class="card-icon"><i class="fas fa-scale-balanced"></i></div>
+                        <h3>المرادفات والأضداد</h3>
+                        <div class="tag">مفردات</div>
+                        <p>اختر الكلمة المناسبة (مرادف أو ضد) في أسرع وقت.</p>
+                        <div class="card-actions">
+                            <button class="btn-card secondary" onclick="openInfoModal(this.parentElement.parentElement)"><i class="fas fa-info"></i></button>
+                            <button class="btn-card" onclick="openRegisterModal(this.parentElement.parentElement)"><i class="fas fa-play"></i> لعب</button>
+                        </div>
+                    </div>
+                    <div class="card" data-title="الإعراب التفاعلي" data-id="grammar_01" data-tag="نحو">
+                        <div class="card-icon"><i class="fas fa-wand-magic"></i></div>
+                        <h3>الإعراب التفاعلي</h3>
+                        <div class="tag">نحو</div>
+                        <p>حدد وظائف الكلمات واعربها إعراباً صحيحاً.</p>
+                        <div class="card-actions">
+                            <button class="btn-card secondary" onclick="openInfoModal(this.parentElement.parentElement)"><i class="fas fa-info"></i></button>
+                            <button class="btn-card" onclick="openRegisterModal(this.parentElement.parentElement)"><i class="fas fa-play"></i> بدء</button>
+                        </div>
+                    </div>
+                    <div class="card" data-title="البلاغة المبسطة" data-id="rhetoric_01" data-tag="بيان">
+                        <div class="card-icon"><i class="fas fa-dice-d6"></i></div>
+                        <h3>البلاغة المبسطة</h3>
+                        <div class="tag">بيان</div>
+                        <p>تعرف على أنواع البيان: التشبيه، الاستعارة، الكناية.</p>
+                        <div class="card-actions">
+                            <button class="btn-card secondary" onclick="openInfoModal(this.parentElement.parentElement)"><i class="fas fa-info"></i></button>
+                            <button class="btn-card" onclick="openRegisterModal(this.parentElement.parentElement)"><i class="fas fa-play"></i> ابدأ</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الصفحة 4: ورش العمل -->
+            <div id="page3" class="page">
+                <div class="page-header">
+                    <i class="fas fa-users-gear"></i>
+                    <div>
+                        <h2>ورش العمل المكثفة</h2>
+                        <p>جلسات مباشرة مع الخبراء</p>
+                    </div>
+                </div>
+                <div class="workshop-list">
+                    <div class="workshop-card" data-title="كتابة القصة القصيرة" data-id="ws_story" data-tag="ورشة عمل">
+                        <div class="workshop-icon"><i class="fas fa-chalkboard-user"></i></div>
+                        <div class="workshop-content">
+                            <h4>ورشة كتابة القصة القصيرة</h4>
+                            <p>من الفكرة حتى النشر، مراجعة نصوص المشاركين.</p>
+                            <div class="workshop-meta">
+                                <span><i class="fas fa-calendar"></i> ١٠-١٢ يونيو</span>
+                                <span><i class="fas fa-clock"></i> ٧ مساءً</span>
+                            </div>
+                            <div class="card-actions" style="margin-top: 15px;">
+                                <button class="btn-card secondary" onclick="openInfoModal(this.parentElement.parentElement.parentElement)"><i class="fas fa-info"></i></button>
+                                <button class="btn-card" onclick="openRegisterModal(this.parentElement.parentElement.parentElement)"><i class="fas fa-door-open"></i> حجز مقعد</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="workshop-card" data-title="فن الإلقاء والتحدث" data-id="ws_speech" data-tag="ورشة عمل">
+                        <div class="workshop-icon"><i class="fas fa-microphone-lines"></i></div>
+                        <div class="workshop-content">
+                            <h4>ورشة فن الإلقاء والتحدث</h4>
+                            <p>تدريب عملي على مخارج الحروف والثقة بالنفس.</p>
+                            <div class="workshop-meta">
+                                <span><i class="fas fa-calendar"></i> ١٥-١٧ يونيو</span>
+                                <span><i class="fas fa-clock"></i> ٨ مساءً</span>
+                            </div>
+                            <div class="card-actions" style="margin-top: 15px;">
+                                <button class="btn-card secondary" onclick="openInfoModal(this.parentElement.parentElement.parentElement)"><i class="fas fa-info"></i></button>
+                                <button class="btn-card" onclick="openRegisterModal(this.parentElement.parentElement.parentElement)"><i class="fas fa-door-open"></i> حجز مقعد</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الصفحة 5 -->
+            <div id="page4" class="page">
+                <div class="page-header">
+                    <i class="fas fa-robot"></i>
+                    <div>
+                        <h2>المسارات الذكية</h2>
+                        <p>تعليم مخصص يتكيف مع مستواك</p>
+                    </div>
+                </div>
+                <div class="cards-grid">
+                    <div class="card" data-title="مسار المبتدئين" data-id="ai_begin" data-tag="AI">
+                        <div class="card-icon"><i class="fas fa-chart-gantt"></i></div>
+                        <h3>مسار المبتدئين</h3>
+                        <div class="tag">ذكي</div>
+                        <p>١٢ درساً تتقدم حسب سرعة استيعابك وأدائك.</p>
+                        <div class="card-actions">
+                            <button class="btn-card secondary" onclick="openInfoModal(this.parentElement.parentElement)"><i class="fas fa-info"></i></button>
+                            <button class="btn-card" onclick="openRegisterModal(this.parentElement.parentElement)"><i class="fas fa-rocket"></i> انضمام</button>
+                        </div>
+                    </div>
+                    <div class="card" data-title="تحدي البلاغة اليومي" data-id="ai_rhetoric" data-tag="تحدي">
+                        <div class="card-icon"><i class="fas fa-lightbulb"></i></div>
+                        <h3>تحدي البلاغة</h3>
+                        <div class="tag">ذكي</div>
+                        <p>أسئلة يومية في التشبيه والاستعارة تتطور معك.</p>
+                        <div class="card-actions">
+                            <button class="btn-card secondary" onclick="openInfoModal(this.parentElement.parentElement)"><i class="fas fa-info"></i></button>
+                            <button class="btn-card" onclick="openRegisterModal(this.parentElement.parentElement)"><i class="fas fa-bolt"></i> تحدي</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>منصة تمكين للتعلم الذكي © ٢٠٢٦ | جميع الحقوق محفوظة</p>
+        </div>
+    </div>
+
+    <!-- النافذة المنبثقة الموحدة -->
+    <div class="modal-overlay" id="mainModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="modalTitle">عنوان النشاط</h3>
+                <button class="close-modal" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- المحتوى يتغير عبر الجافاسكريبت -->
+            </div>
+        </div>
+    </div>
+
+    <!-- إشعار Toast -->
+    <div class="toast" id="toastMsg">
+        <i class="fas fa-check-circle"></i>
+        <span>تمت العملية بنجاح!</span>
+    </div>
+
+    <script>
+        // تبديل التبويبات
+        function showPage(index) {
+            // إخفاء كل الصفحات
+            for (let i = 0; i < 5; i++) {
+                const page = document.getElementById('page' + i);
+                if (page) page.classList.remove('active-page');
+            }
+            // إزالة التنشيط عن كل الأزرار
+            const tabs = document.querySelectorAll('.tab-btn');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // تفعيل الصفحة المطلوبة
+            document.getElementById('page' + index).classList.add('active-page');
+            tabs[index].classList.add('active');
+        }
+
+        // المتغيرات العامة
+        const modal = document.getElementById('mainModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalBody = document.getElementById('modalBody');
+        let currentActivity = null;
+
+        // قائمة الشروحات التفصيلية (محاكاة قاعدة بيانات)
+        const activityDetails = {
+            default: `
+                <p class="modal-info-text">هذا النشاط مصمم لتعزيز مهاراتك اللغوية بطريقة تفاعلية وممتعة.</p>
+                <ul class="modal-features">
+                    <li><i class="fas fa-check"></i> تقييم فوري للأداء</li>
+                    <li><i class="fas fa-check"></i> شهادة إتمام عند إنجاز المهام</li>
+                    <li><i class="fas fa-check"></i> يُحسب ضمن نقاط الجائزة الكبرى</li>
+                </ul>
+                <div style="text-align: center;">
+                    <button class="btn-submit" style="width: 100%;" onclick="switchToRegister()">
+                        <i class="fas fa-user-plus"></i> سجل الآن للمشاركة
+                    </button>
+                </div>
+            `
+        };
+
+        // فتح نافذة التفاصيل
+        function openInfoModal(cardElement) {
+            currentActivity = {
+                title: cardElement.getAttribute('data-title'),
+                id: cardElement.getAttribute('data-id')
+            };
+
+            modalTitle.innerText = currentActivity.title;
+            modalBody.innerHTML = activityDetails.default;
+            
+            modal.classList.add('active');
+        }
+
+        // فتح نافذة التسجيل مباشرة
+        function openRegisterModal(cardElement) {
+            currentActivity = {
+                title: cardElement.getAttribute('data-title'),
+                id: cardElement.getAttribute('data-id')
+            };
+            switchToRegister();
+            modal.classList.add('active');
+        }
+
+        // التبديل لعرض نموذج التسجيل داخل المودال
+        function switchToRegister() {
+            modalTitle.innerText = "تسجيل في: " + currentActivity.title;
+            modalBody.innerHTML = `
+                <form class="modal-form" onsubmit="handleRegister(event)">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="regName" class="modal-input" placeholder="الاسم الكامل" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="regEmail" class="modal-input" placeholder="البريد الإلكتروني" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-phone"></i>
+                        <input type="tel" id="regPhone" class="modal-input" placeholder="رقم الهاتف (اختياري)">
+                    </div>
+                    <button type="submit" class="btn-submit">
+                        <i class="fab fa-whatsapp"></i> تأكيد وإرسال لواتساب
+                    </button>
+                    <p style="text-align:center; font-size:0.9rem; color:#666; margin-top:10px;">سيتم تحويلك لتطبيق واتساب لإتمام الطلب</p>
+                </form>
+            `;
+        }
+
+        // إغلاق المودال
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        // إغلاق عند النقر خارج المودال
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // معالجة التسجيل والإرسال لواتساب
+        function handleRegister(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const phone = document.getElementById('regPhone').value || "غير محدد";
+
+            if(name && email) {
+                // رسالة واتساب
+                const message = `*طلب تسجيل جديد في منصة تمكين* 📝\n\n🏆 *النشاط:* ${currentActivity.title}\n👤 *الاسم:* ${name}\n📧 *البريد:* ${email}\n📱 *الهاتف:* ${phone}\n\nيرجى المتابعة معي لتفعيل المشاركة.`;
+                
+                // رقم الهاتف المستهدف (كما في الطلب)
+                const targetPhone = "962777329430";
+                const url = `https://iwtsp.com/${targetPhone}?text=${encodeURIComponent(message)}`;
+                
+                // فتح الواتساب
+                window.open(url, '_blank');
+                
+                // إغلاق المودال وإظهار رسالة نجاح
+                closeModal();
+                showToast("تم إرسال طلبك بنجاح!");
+            }
+        }
+
+        // دالة عرض الإشعار (Toast)
+        function showToast(msg) {
+            const toast = document.getElementById('toastMsg');
+            toast.querySelector('span').innerText = msg;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
